@@ -67,7 +67,7 @@ export function SiteHeader({ services }: { services: ServiceOption[] }) {
     <header ref={header} className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-20">
         <Link href="/" onClick={closeAll} aria-label="RadioTripCare home" className="flex shrink-0">
-          <Logo />
+          <Logo eager />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
