@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RadioTripCare
 
-## Getting Started
+Website for [radiotripcare.com](https://radiotripcare.com): an independent service that helps US drivers with car satellite radio.
+Built with Next.js (App Router), TypeScript, Tailwind CSS and MongoDB.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill it in
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run lint` and `npm run build` should both pass before you deploy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before launch
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Set `NEXT_PUBLIC_SUPPORT_PHONE` and `NEXT_PUBLIC_SUPPORT_EMAIL`. Until then the site shows `(000) 000-0000` and `your-email@example.com`. They are read at build time, so rebuild after changing them.
+2. Set `MONGODB_URI` and `RATE_LIMIT_SALT`. Without a database, the form shows an error and asks the visitor to call or email.
+3. Set `NEXT_PUBLIC_SUPPORT_HOURS` only once the hours are confirmed. It stays hidden while empty.
+4. Have a lawyer review the Privacy Policy, Terms & Conditions and Disclaimer.
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it holds |
+| --- | --- |
+| `src/config/site.ts` | Name, URL, phone, email, hours |
+| `src/content/` | All copy: services, radio devices, screen messages, FAQs, photos |
+| `src/app/globals.css` | Design tokens: colors, type scale, spacing |
+| `src/components/` | UI, layout, form and page sections |
+| `src/lib/validation.ts` | Form rules shared by the browser and the API |
+| `src/server/` | Backend: controller, services, models, database |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To add a service, add its slug in `src/content/service-slugs.ts` and an entry in `src/content/services.ts`. The page, navigation, form and sitemap follow.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Form and API
 
-## Deploy on Vercel
+`POST /api/enquiry` accepts JSON and saves to the `enquiries` collection.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Request path: route handler → controller (size limit, validation, spam check) → rate limit → service → model → MongoDB.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Spam: hidden field, minimum fill time and a same-site check
+- Rate limit: 8 requests per 10 minutes per visitor, stored in MongoDB with the IP hashed
+- Text that looks like a payment card number is refused
+
+New requests are only stored for now. To email the team or send them to a CRM, add it in `src/server/services/enquiry.service.ts`.
+
+## Photo credits
+
+Photos are from [Unsplash](https://unsplash.com/license), stored in `src/assets/images/`. Unsplash image IDs:
+
+| File | ID |
+| --- | --- |
+| driver-dash | 1449965408869-eaa3f722e40d |
+| satellite-earth | 1446776811953-b23d57bd21aa |
+| suv-desert | 1533473359331-0135ef1b58bf |
+| radio-antenna | 1487180144351-b8472da7d491 |
+| paperwork | 1554224155-6726b3ff858f |
+| road-trip-van | 1469854523086-cc02fe5d8800 |
+| canyon-road | 1500530855697-b586d89ba3ee |
+| earth-night | 1451187580459-43490279c0fa |
+| support-desk | 1587560699334-cc4ff634909a |

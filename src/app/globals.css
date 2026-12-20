@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #102b46;
+  --color-navy-deep: #0b2036;
+  --color-navy-line: #2a445f;
+  --color-blue: #1769aa;
+  --color-blue-deep: #12568c;
+  --color-teal: #18a6a6;
+  --color-teal-soft: #8fdcdc;
+  --color-mist: #f5f8fc;
+  --color-ink: #182b3a;
+  --color-slate: #667789;
+  /* Slate, one step darker, for small text and text on mist (4.5:1 or better). */
+  --color-slate-deep: #55677a;
+  --color-amber: #f5a623;
+  --color-amber-deep: #e0930f;
+  --color-line: #dbe4ed;
+  --color-danger: #b3261e;
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-display: var(--font-schibsted), var(--font-public-sans), system-ui, sans-serif;
+
+  --font-matrix: var(--font-doto), ui-monospace, monospace;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+
+  --shadow-panel: 0 1px 2px rgb(16 43 70 / 0.04), 0 18px 40px -24px rgb(16 43 70 / 0.28);
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-amber);
+  }
+  ::selection {
+    background: var(--color-teal-soft);
+    color: var(--color-navy);
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility display-1 {
+  font-size: clamp(2.6rem, 6.1vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  font-weight: 700;
+}
+
+@utility display-2 {
+  font-size: clamp(2rem, 3.9vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+@utility display-3 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+@utility section {
+  padding-block: clamp(4.5rem, 8.5vw, 8rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One-time hero entrance. */
+  .enter {
+    animation: enter 0.8s var(--ease-settle) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Scroll reveal without JavaScript. Unsupported browsers simply show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Accordion: animate height where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.3s var(--ease-settle),
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
 }
