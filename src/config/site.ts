@@ -1,16 +1,15 @@
 /**
  * Business details used across the site.
  *
- * The phone number defaults to the support line below; NEXT_PUBLIC_SUPPORT_PHONE
- * overrides it. Email and hours come from environment variables (see
- * .env.example). Until the email is set the site shows an obvious placeholder,
- * and leaves it out of structured data so search engines never index it.
+ * Phone and email default to the support line and inbox below;
+ * NEXT_PUBLIC_SUPPORT_PHONE and NEXT_PUBLIC_SUPPORT_EMAIL override them
+ * (see .env.example). Hours come only from NEXT_PUBLIC_SUPPORT_HOURS.
  */
 const SUPPORT_PHONE = "1-877-438-0912";
-const PLACEHOLDER_EMAIL = "support@radiotripcare.com";
+const SUPPORT_EMAIL = "radiotripcare@gmail.com";
 
 const phone = process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || SUPPORT_PHONE;
-const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || PLACEHOLDER_EMAIL;
+const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || SUPPORT_EMAIL;
 
 function toTelHref(value: string) {
   const digits = value.replace(/\D/g, "");
@@ -27,7 +26,7 @@ export const site = {
   hasPhone: true,
   email,
   emailHref: `mailto:${email}`,
-  hasEmail: email !== PLACEHOLDER_EMAIL,
+  hasEmail: true,
   /** Only shown when set. Leave empty until the hours are confirmed. */
   hours: process.env.NEXT_PUBLIC_SUPPORT_HOURS?.trim() || null,
 } as const;

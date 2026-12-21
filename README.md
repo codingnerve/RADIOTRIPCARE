@@ -15,7 +15,7 @@ npm run dev
 
 ## Before launch
 
-1. Set `NEXT_PUBLIC_SUPPORT_EMAIL`. Until then the site shows the placeholder `support@radiotripcare.com`. The phone number defaults to `1-877-438-0912` (in `src/config/site.ts`); `NEXT_PUBLIC_SUPPORT_PHONE` overrides it. Both are read at build time, so rebuild after changing them.
+1. The phone number (`1-877-438-0912`) and email (`radiotripcare@gmail.com`) are set in `src/config/site.ts`. `NEXT_PUBLIC_SUPPORT_PHONE` and `NEXT_PUBLIC_SUPPORT_EMAIL` override them. Both are read at build time, so rebuild after changing them.
 2. Set `MONGODB_URI` and `RATE_LIMIT_SALT`. Without a database, the form shows an error and asks the visitor to call or email.
 3. Set `NEXT_PUBLIC_SUPPORT_HOURS` only once the hours are confirmed. It stays hidden while empty.
 4. Have a lawyer review the Privacy Policy, Terms & Conditions and Disclaimer.
