@@ -1,14 +1,15 @@
 /**
  * Business details used across the site.
  *
- * Phone, email and hours come from environment variables (see .env.example).
- * Until they are set the site shows obvious placeholders, and leaves the
- * details out of structured data so search engines never index them.
+ * The phone number defaults to the support line below; NEXT_PUBLIC_SUPPORT_PHONE
+ * overrides it. Email and hours come from environment variables (see
+ * .env.example). Until the email is set the site shows an obvious placeholder,
+ * and leaves it out of structured data so search engines never index it.
  */
-const PLACEHOLDER_PHONE = "(000) 000-0000";
-const PLACEHOLDER_EMAIL = "your-email@example.com";
+const SUPPORT_PHONE = "1-877-438-0912";
+const PLACEHOLDER_EMAIL = "support@radiotripcare.com";
 
-const phone = process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || PLACEHOLDER_PHONE;
+const phone = process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || SUPPORT_PHONE;
 const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || PLACEHOLDER_EMAIL;
 
 function toTelHref(value: string) {
@@ -23,7 +24,7 @@ export const site = {
     "Independent help with car satellite radio in the US: activation, signal problems, missing channels and subscription questions.",
   phone,
   phoneHref: toTelHref(phone),
-  hasPhone: phone !== PLACEHOLDER_PHONE,
+  hasPhone: true,
   email,
   emailHref: `mailto:${email}`,
   hasEmail: email !== PLACEHOLDER_EMAIL,
